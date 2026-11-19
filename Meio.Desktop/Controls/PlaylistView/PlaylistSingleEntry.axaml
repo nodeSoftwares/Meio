@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="60"
+             x:Class="Meio.desktop.Controls.PlaylistView.PlaylistSingleEntry"
+             x:Name="RootPlaylistSingleEntry">
+    <Grid ColumnDefinitions="Auto, Auto, Auto, Auto" ColumnSpacing="22">
+        <TextBlock Grid.Column="0" FontSize="24" VerticalAlignment="Center"
+                   Text="{Binding #RootPlaylistSingleEntry.TrackIndex}" />
+        <Border Grid.Column="1" Width="56" Height="56" CornerRadius="12" VerticalAlignment="Center"
+                Background="{Binding #RootPlaylistSingleEntry.Cover}" />
+        <TextBlock Grid.Column="2" FontSize="24" VerticalAlignment="Center"
+                   Text="{Binding #RootPlaylistSingleEntry.Title}" />
+        <TextBlock Grid.Column="3" FontSize="24" VerticalAlignment="Center"
+                   Text="{Binding #RootPlaylistSingleEntry.Duration}" HorizontalAlignment="Right" />
+    </Grid>
+</UserControl>

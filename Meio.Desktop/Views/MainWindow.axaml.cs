@@ -37,7 +37,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         DataContext = this;
 
-        _navigationService.Navigate<HomeView>();
+        _navigationService.Navigate<PlaylistView>();
         _logger.LogInformation("Meio is ready!!");
     }
 

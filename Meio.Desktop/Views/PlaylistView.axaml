@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:views="clr-namespace:Meio.desktop.Views"
+             xmlns:controls="clr-namespace:Meio.desktop.Controls"
+             xmlns:playlistViewControls="clr-namespace:Meio.desktop.Controls.PlaylistView"
+             xmlns:models="clr-namespace:Meio.desktop.Models"
+             mc:Ignorable="d"
+             x:Class="Meio.desktop.Views.PlaylistView"
+             x:DataType="views:PlaylistView">
+    <Grid>
+        <controls:Search HorizontalAlignment="Right" VerticalAlignment="Top"
+                         Margin="0, 36, 20, 0" ZIndex="1" />
+
+        <Grid Name="PlaylistViewContent" RowDefinitions="Auto, *" RowSpacing="26">
+            <Grid Grid.Row="0" Name="PlaylistBanner" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                  Background="{DynamicResource SecondaryAccentColor}">
+                <Grid ColumnDefinitions="Auto, Auto" Name="BannerContent" Margin="170, 36, 0, 36" ColumnSpacing="21">
+                    <Border Width="280" Height="280" Background="Azure" CornerRadius="12" Name="BannerPlaylistCover" />
+                    <Grid Grid.Column="1" RowDefinitions="Auto, Auto" Name="BannerInfoButtons" RowSpacing="45"
+                          Margin="0,14,0,0">
+                        <Grid RowDefinitions="Auto, Auto" RowSpacing="13">
+                            <TextBlock Grid.Row="0" Name="PlaylistBannerName" HorizontalAlignment="Left"
+                                       FontSize="48" FontWeight="Bold">
+                                Playlist Name
+                            </TextBlock>
+                            <TextBlock Grid.Row="1" Name="PlaylistBannerArtist" HorizontalAlignment="Left"
+                                       FontSize="24" FontWeight="Light">
+                                Playlist Artist
+                            </TextBlock>
+                        </Grid>
+                        <Grid Grid.Row="1" ColumnDefinitions="Auto, Auto, Auto, Auto" Name="BannerPlaylistButtons"
+                              HorizontalAlignment="Left" ColumnSpacing="26">
+                            <Ellipse Grid.Column="0" Width="72" Height="72" Fill="{DynamicResource PrimaryAccentBrush}"
+                                     Name="BannerPlaylistPlayButton" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="18"
+                                        Name="BannerPlaylistOtherButtons">
+                                <Border Width="48" Height="48" Background="White" />
+                                <Border Width="48" Height="48" Background="White" />
+                                <Border Width="48" Height="48" Background="White" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <Grid Grid.Row="1" RowDefinitions="Auto, *" RowSpacing="14" Name="PlaylistContent" Margin="170, 0, 0, 0">
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="22" Name="PlaylistEntriesHelper">
+                    <TextBlock FontSize="20" FontWeight="Light" HorizontalAlignment="Center">#</TextBlock>
+                    <TextBlock FontSize="20" FontWeight="Light" HorizontalAlignment="Center">Title</TextBlock>
+                    <TextBlock FontSize="20" FontWeight="Light" HorizontalAlignment="Right">Duration</TextBlock>
+                </StackPanel>
+                <Grid Grid.Row="1" Name="PlaylistEntries">
+                    <ScrollViewer Name="PlaylistScrollableContent"
+                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  IsScrollInertiaEnabled="True">
+                        <ItemsRepeater ItemsSource="{Binding DummySinglesList}">
+                            <ItemsRepeater.Layout>
+                                <StackLayout Orientation="Vertical" Spacing="9" />
+                            </ItemsRepeater.Layout>
+                            <ItemsRepeater.ItemTemplate>
+                                <DataTemplate x:DataType="models:PlaylistSingleEntryModel">
+                                    <playlistViewControls:PlaylistSingleEntry
+                                        TrackIndex="{Binding TrackIndex}"
+                                        Cover="{Binding Cover}"
+                                        Title="{Binding Title}"
+                                        Duration="{Binding Duration}" />
+                                </DataTemplate>
+                            </ItemsRepeater.ItemTemplate>
+                        </ItemsRepeater>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

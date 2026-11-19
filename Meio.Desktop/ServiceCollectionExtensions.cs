@@ -47,6 +47,7 @@ public static class ServiceCollectionExtensions
         // ViewModels
         services.AddSingleton<MainWindow>();
         services.AddTransient<HomeView>();
+        services.AddTransient<PlaylistView>();
     }
 
     public static void AddHttpClient(this IServiceCollection services)
