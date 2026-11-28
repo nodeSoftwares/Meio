@@ -32,13 +32,16 @@
                         </Grid>
                         <Grid Grid.Row="1" ColumnDefinitions="Auto, Auto, Auto, Auto" Name="BannerPlaylistButtons"
                               HorizontalAlignment="Left" ColumnSpacing="26">
-                            <Ellipse Grid.Column="0" Width="72" Height="72" Fill="{DynamicResource PrimaryAccentBrush}"
-                                     Name="BannerPlaylistPlayButton" />
+                            <Svg Grid.Column="0" Width="72" Height="72"
+                                 SvgSource="avares://Meio.Desktop/Assets/Icons/play.svg"
+                                 Name="BannerPlaylistPlayButton" />
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="18"
                                         Name="BannerPlaylistOtherButtons">
-                                <Border Width="48" Height="48" Background="White" />
-                                <Border Width="48" Height="48" Background="White" />
-                                <Border Width="48" Height="48" Background="White" />
+                                <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/heart.svg"
+                                     Name="BannerPlaylistLikeButton" />
+                                <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/shuffle.svg"
+                                     Name="BannerPlaylistShuffleButton" />
+                                <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/menu_dot.svg" />
                             </StackPanel>
                         </Grid>
                     </Grid>
