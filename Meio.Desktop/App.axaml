@@ -10,7 +10,7 @@
             <NativeMenuItem Header="About Meio" Click="OnAboutNativeMenuClick" />
         </NativeMenu>
     </NativeMenu.Menu>
-    
+
     <Application.Styles>
         <FluentTheme>
             <FluentTheme.Palettes>

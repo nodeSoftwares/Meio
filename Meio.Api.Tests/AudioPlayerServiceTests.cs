@@ -166,7 +166,7 @@ public class AudioPlayerServiceTests
 
         audioPlayerService.Pause();
         await WaitUntilState(media, VLCState.Paused); // Waits until the media is correctly paused.
-        
+
         Assert.AreEqual(VLCState.Paused, media.State);
 
         audioPlayerService.Stop(); // Stops and disposes the media
