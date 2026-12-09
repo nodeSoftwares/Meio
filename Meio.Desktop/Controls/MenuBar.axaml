@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controls="clr-namespace:Meio.desktop.Controls"
+             xmlns:models="clr-namespace:Meio.desktop.Models"
+             mc:Ignorable="d"
+             x:Class="Meio.desktop.Controls.MenuBar"
+             x:Name="RootMenuBar"
+             x:DataType="controls:MenuBar">
+    <Border Name="MenuBarContent" Classes="Menu"
+            Width="120" CornerRadius="0,20,20,0"
+            VerticalAlignment="Stretch" HorizontalAlignment="Left"> <!-- Menu Bar -->
+        <Grid RowDefinitions="Auto, *" RowSpacing="43" Margin="0, 11, 0, 0"> <!-- Content -->
+            <StackPanel Spacing="10"
+                        HorizontalAlignment="Center" Orientation="Horizontal"> <!-- Profile|Menu -->
+                <Ellipse Width="50" Height="50" Fill="{DynamicResource PrimaryAccentColor}" />
+                <Border Name="MenuBarHamburgerButton" Cursor="Hand">
+                    <Svg SvgSource="avares://Meio.desktop/Assets/Icons/menu_hamburger.svg" Width="36" Height="36"
+                         Cursor="Hand" />
+                </Border>
+            </StackPanel> <!-- /Profile|Menu -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden"
+                          IsScrollInertiaEnabled="True"> <!-- Playlists -->
+                <ScrollViewer.OpacityMask>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0.0" Color="#00000000" />
+                        <GradientStop Offset="0.01" Color="#FF000000" />
+                    </LinearGradientBrush>
+                </ScrollViewer.OpacityMask>
+                <ItemsControl ItemsSource="{Binding DummyPlaylistCards}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" Width="96" Spacing="10" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:PlaylistCardModel">
+                            <controls:SmallCard CoverBrush="{Binding CoverBrush}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer> <!-- /Playlists -->
+        </Grid> <!-- /Content -->
+    </Border> <!-- /Menu Bar -->
+</UserControl>
