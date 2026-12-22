@@ -34,14 +34,30 @@
                               HorizontalAlignment="Left" ColumnSpacing="26">
                             <Svg Grid.Column="0" Width="72" Height="72"
                                  SvgSource="avares://Meio.Desktop/Assets/Icons/play.svg"
-                                 Name="BannerPlaylistPlayButton" />
+                                 Name="BannerPlaylistPlayButton">
+                                <Svg.Effect>
+                                    <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
+                                </Svg.Effect>
+                            </Svg>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="18"
                                         Name="BannerPlaylistOtherButtons">
                                 <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/heart.svg"
-                                     Name="BannerPlaylistLikeButton" />
+                                     Name="BannerPlaylistLikeButton">
+                                    <Svg.Effect>
+                                        <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
+                                    </Svg.Effect>
+                                </Svg>
                                 <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/shuffle.svg"
-                                     Name="BannerPlaylistShuffleButton" />
-                                <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/menu_dot.svg" />
+                                     Name="BannerPlaylistShuffleButton">
+                                    <Svg.Effect>
+                                        <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
+                                    </Svg.Effect>
+                                </Svg>
+                                <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/menu_dot.svg">
+                                    <Svg.Effect>
+                                        <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
+                                    </Svg.Effect>
+                                </Svg>
                             </StackPanel>
                         </Grid>
                     </Grid>
