@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Meio.desktop.Models;
 
@@ -26,4 +27,20 @@ public partial class PlaylistView : UserControl
         new("9", new SolidColorBrush(Colors.LightPink), "505", "0:56"),
         new("10", new SolidColorBrush(Colors.DarkSeaGreen), "Numb", "3:00")
     ];
+
+    private void BannerPlaylistPlayButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+    }
+
+    private void BannerPlaylistLikeButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+    }
+
+    private void BannerPlaylistShuffleButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+    }
+
+    private void BannerPlaylistMenuButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+    }
 }

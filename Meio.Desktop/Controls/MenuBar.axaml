@@ -8,14 +8,14 @@
              x:Class="Meio.desktop.Controls.MenuBar"
              x:Name="RootMenuBar"
              x:DataType="controls:MenuBar">
-    <Border Name="MenuBarContent" Classes="Menu"
+    <Border Name="MenuBarContent" Classes="menu"
             Width="120" CornerRadius="0,20,20,0"
             VerticalAlignment="Stretch" HorizontalAlignment="Left"> <!-- Menu Bar -->
         <Grid RowDefinitions="Auto, *" RowSpacing="43" Margin="0, 11, 0, 0"> <!-- Content -->
             <StackPanel Spacing="10"
                         HorizontalAlignment="Center" Orientation="Horizontal"> <!-- Profile|Menu -->
                 <Ellipse Width="50" Height="50" Fill="{DynamicResource PrimaryAccentColor}" />
-                <Button Name="MenuBarHamburgerButton" Cursor="Hand" Width="36" Height="36"
+                <Button Name="MenuBarHamburgerButton" Classes="icon-button" Width="36" Height="36"
                         Background="Transparent"
                         BorderThickness="0"
                         Padding="6"

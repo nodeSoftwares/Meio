@@ -32,32 +32,44 @@
                         </Grid>
                         <Grid Grid.Row="1" ColumnDefinitions="Auto, Auto, Auto, Auto" Name="BannerPlaylistButtons"
                               HorizontalAlignment="Left" ColumnSpacing="26">
-                            <Svg Grid.Column="0" Width="72" Height="72"
-                                 SvgSource="avares://Meio.Desktop/Assets/Icons/play.svg"
-                                 Name="BannerPlaylistPlayButton">
-                                <Svg.Effect>
-                                    <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
-                                </Svg.Effect>
-                            </Svg>
+                            <Button Name="BannerPlaylistPlayButton" Grid.Column="0" Classes="icon-button"
+                                    Click="BannerPlaylistPlayButton_OnClick">
+                                <Svg Width="72" Height="72"
+                                     SvgSource="avares://Meio.Desktop/Assets/Icons/play.svg">
+                                    <Svg.Effect>
+                                        <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
+                                    </Svg.Effect>
+                                </Svg>
+                            </Button>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="18"
                                         Name="BannerPlaylistOtherButtons">
-                                <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/heart.svg"
-                                     Name="BannerPlaylistLikeButton">
-                                    <Svg.Effect>
-                                        <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
-                                    </Svg.Effect>
-                                </Svg>
-                                <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/shuffle.svg"
-                                     Name="BannerPlaylistShuffleButton">
-                                    <Svg.Effect>
-                                        <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
-                                    </Svg.Effect>
-                                </Svg>
-                                <Svg Width="48" Height="48" SvgSource="avares://Meio.Desktop/Assets/Icons/menu_dot.svg">
-                                    <Svg.Effect>
-                                        <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
-                                    </Svg.Effect>
-                                </Svg>
+                                <Button Name="BannerPlaylistLikeButton" Classes="icon-button"
+                                        Click="BannerPlaylistLikeButton_OnClick">
+                                    <Svg Width="48" Height="48"
+                                         SvgSource="avares://Meio.Desktop/Assets/Icons/heart.svg">
+                                        <Svg.Effect>
+                                            <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
+                                        </Svg.Effect>
+                                    </Svg>
+                                </Button>
+                                <Button Name="BannerPlaylistShuffleButton" Classes="icon-button"
+                                        Click="BannerPlaylistShuffleButton_OnClick">
+                                    <Svg Width="48" Height="48"
+                                         SvgSource="avares://Meio.Desktop/Assets/Icons/shuffle.svg">
+                                        <Svg.Effect>
+                                            <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
+                                        </Svg.Effect>
+                                    </Svg>
+                                </Button>
+                                <Button Name="BannerPlaylistMenuButton" Classes="icon-button"
+                                        Click="BannerPlaylistMenuButton_OnClick">
+                                    <Svg Width="48" Height="48"
+                                         SvgSource="avares://Meio.Desktop/Assets/Icons/menu_dot.svg">
+                                        <Svg.Effect>
+                                            <DropShadowEffect OffsetY="4" BlurRadius="4" Color="Black" Opacity="0.25" />
+                                        </Svg.Effect>
+                                    </Svg>
+                                </Button>
                             </StackPanel>
                         </Grid>
                     </Grid>
