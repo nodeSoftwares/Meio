@@ -33,6 +33,7 @@ public partial class MainWindow : Window
 
         InitializeComponent();
         DataContext = this;
+        MainMenuBar.Initialize(_navigationService);
 
         _navigationService.Navigate<HomeView>(); // Shown view when the application starts
         _logger.LogInformation("Meio is ready!!");

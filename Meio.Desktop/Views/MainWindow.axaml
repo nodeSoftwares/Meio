@@ -12,6 +12,6 @@
     <Grid>
         <controls:Background ZIndex="0" />
         <ContentControl Name="MainContent" ZIndex="1" />
-        <controls:MenuBar ZIndex="2" />
+        <controls:MenuBar Name="MainMenuBar" ZIndex="2" />
     </Grid>
 </Window>

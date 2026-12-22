@@ -15,10 +15,21 @@
             <StackPanel Spacing="10"
                         HorizontalAlignment="Center" Orientation="Horizontal"> <!-- Profile|Menu -->
                 <Ellipse Width="50" Height="50" Fill="{DynamicResource PrimaryAccentColor}" />
-                <Border Name="MenuBarHamburgerButton" Cursor="Hand">
-                    <Svg SvgSource="avares://Meio.desktop/Assets/Icons/menu_hamburger.svg" Width="36" Height="36"
-                         Cursor="Hand" />
-                </Border>
+                <Button Name="MenuBarHamburgerButton" Cursor="Hand" Width="36" Height="36"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="6"
+                        CornerRadius="8">
+                    <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                            <MenuItem Header="Settings" Command="{Binding OpenSettingsCommand}" />
+                            <MenuItem Header="About Meio" Command="{Binding OpenAboutCommand}" />
+                            <Separator />
+                            <MenuItem Header="Quit" Command="{Binding QuitCommand}" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                    <Svg SvgSource="avares://Meio.desktop/Assets/Icons/menu_hamburger.svg" Width="36" Height="36" />
+                </Button>
             </StackPanel> <!-- /Profile|Menu -->
             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden"
                           IsScrollInertiaEnabled="True"> <!-- Playlists -->
