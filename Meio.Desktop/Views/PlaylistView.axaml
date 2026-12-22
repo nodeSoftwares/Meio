@@ -76,12 +76,27 @@
                 </Grid>
             </Grid>
 
-            <Grid Grid.Row="1" RowDefinitions="Auto, *" RowSpacing="14" Name="PlaylistContent" Margin="170, 0, 0, 0">
-                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="22" Name="PlaylistEntriesHelper">
-                    <TextBlock FontSize="20" FontWeight="Light" HorizontalAlignment="Center">#</TextBlock>
-                    <TextBlock FontSize="20" FontWeight="Light" HorizontalAlignment="Center">Title</TextBlock>
-                    <TextBlock FontSize="20" FontWeight="Light" HorizontalAlignment="Right">Duration</TextBlock>
-                </StackPanel>
+            <Grid Grid.Row="1" RowDefinitions="Auto, *" RowSpacing="14" Name="PlaylistContent" Margin="170, 0, 30, 0">
+                <Grid Grid.Row="0" Name="PlaylistEntriesHelper" ColumnSpacing="22">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" MinWidth="12" />
+                        <ColumnDefinition Width="*" MinWidth="128" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="120" MinWidth="90" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" FontSize="20" FontWeight="Light" HorizontalAlignment="Center">#</TextBlock>
+                    <TextBlock Grid.Column="1" Padding="56, 0, 0, 0" FontSize="20" FontWeight="Light"
+                               HorizontalAlignment="Left">
+                        Title
+                    </TextBlock>
+
+                    <GridSplitter Grid.Column="2" Width="6"
+                                  ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                                  Background="#19FAFAFA" Cursor="SizeWestEast" />
+
+                    <TextBlock Grid.Column="3" FontSize="20" FontWeight="Light" HorizontalAlignment="Left">Duration</TextBlock>
+                </Grid>
                 <Grid Grid.Row="1" Name="PlaylistEntries">
                     <ScrollViewer Name="PlaylistScrollableContent"
                                   VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
@@ -96,7 +111,10 @@
                                         TrackIndex="{Binding TrackIndex}"
                                         Cover="{Binding Cover}"
                                         Title="{Binding Title}"
-                                        Duration="{Binding Duration}" />
+                                        Duration="{Binding Duration}"
+                                        IndexColumnWidth="{Binding #PlaylistEntriesHelper.ColumnDefinitions[0].ActualWidth}"
+                                        TitleColumnWidth="{Binding #PlaylistEntriesHelper.ColumnDefinitions[2].ActualWidth}"
+                                        DurationColumnWidth="{Binding #PlaylistEntriesHelper.ColumnDefinitions[4].ActualWidth}" />
                                 </DataTemplate>
                             </ItemsRepeater.ItemTemplate>
                         </ItemsRepeater>

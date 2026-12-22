@@ -18,6 +18,15 @@ public partial class PlaylistSingleEntry : UserControl
     public static readonly StyledProperty<Brush> CoverProperty =
         AvaloniaProperty.Register<PlaylistSingleEntry, Brush>(nameof(Cover));
 
+    public static readonly StyledProperty<float> IndexColumnWidthProperty =
+        AvaloniaProperty.Register<PlaylistSingleEntry, float>(nameof(IndexColumnWidth));
+
+    public static readonly StyledProperty<float> TitleColumnWidthProperty =
+        AvaloniaProperty.Register<PlaylistSingleEntry, float>(nameof(TitleColumnWidth));
+
+    public static readonly StyledProperty<float> DurationColumnWidthProperty =
+        AvaloniaProperty.Register<PlaylistSingleEntry, float>(nameof(DurationColumnWidth));
+
     public PlaylistSingleEntry()
     {
         InitializeComponent();
@@ -45,5 +54,23 @@ public partial class PlaylistSingleEntry : UserControl
     {
         get => GetValue(CoverProperty);
         set => SetValue(CoverProperty, value);
+    }
+
+    public float IndexColumnWidth
+    {
+        get => GetValue(IndexColumnWidthProperty);
+        set => SetValue(IndexColumnWidthProperty, value);
+    }
+
+    public float TitleColumnWidth
+    {
+        get => GetValue(TitleColumnWidthProperty);
+        set => SetValue(TitleColumnWidthProperty, value);
+    }
+
+    public float DurationColumnWidth
+    {
+        get => GetValue(DurationColumnWidthProperty);
+        set => SetValue(DurationColumnWidthProperty, value);
     }
 }
