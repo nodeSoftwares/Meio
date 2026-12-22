@@ -22,6 +22,9 @@
                         CornerRadius="8">
                     <Button.Flyout>
                         <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                            <MenuItem Header="Home" Command="{Binding OpenHomeCommand}" />
+                            <MenuItem Header="Test Playlist" Command="{Binding OpenPlaylistCommand}" />
+                            <Separator />
                             <MenuItem Header="Settings" Command="{Binding OpenSettingsCommand}" />
                             <MenuItem Header="About Meio" Command="{Binding OpenAboutCommand}" />
                             <Separator />

@@ -21,11 +21,6 @@ public partial class MenuBar : UserControl
         DataContext = this;
     }
 
-    public void Initialize(INavigationService navigationService)
-    {
-        _navigationService = navigationService;
-    }
-    
     public ObservableCollection<PlaylistCardModel> DummyPlaylistCards { get; set; } =
     [
         new(new SolidColorBrush(Colors.Red)),
@@ -38,6 +33,11 @@ public partial class MenuBar : UserControl
         new(new SolidColorBrush(Colors.AntiqueWhite))
     ];
 
+    public void Initialize(INavigationService navigationService)
+    {
+        _navigationService = navigationService;
+    }
+
     [RelayCommand]
     private static void Quit()
     {
@@ -45,6 +45,18 @@ public partial class MenuBar : UserControl
         {
             desktop.Shutdown();
         }
+    }
+
+    [RelayCommand]
+    private void OpenHome()
+    {
+        _navigationService?.Navigate<HomeView>();
+    }
+
+    [RelayCommand]
+    private void OpenPlaylist()
+    {
+        _navigationService?.Navigate<Views.PlaylistView>();
     }
 
     [RelayCommand]
