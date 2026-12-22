@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="Meio.desktop.Views.AboutWindow"
+        Title="About Meio"
+        Width="380" Height="320"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Orientation="Vertical" VerticalAlignment="Stretch" HorizontalAlignment="Center"
+                Spacing="12" Margin="14">
+        <Svg SvgSource="avares://Meio.Desktop/Assets/icon.svg" Width="128" Height="128" />
+        <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center">
+            <TextBlock FontSize="47" FontWeight="Bold" HorizontalAlignment="Center">Meio</TextBlock>
+            <TextBlock FontSize="10" FontWeight="Light" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                       Name="VersionText" />
+        </StackPanel>
+        <TextBlock HorizontalAlignment="Center">Made with ❤️ by nodeSoftwares.</TextBlock>
+        <HyperlinkButton NavigateUri="https://github.com/nodeSoftwares/Meio" HorizontalAlignment="Center">GitHub</HyperlinkButton>
+    </StackPanel>
+</Window>
